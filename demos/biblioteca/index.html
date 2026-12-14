@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Interactiva — Sistema de Gestión de Biblioteca</title>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #3498db;
+      --secondary-dark: #217dbb;
+      --accent: #e74c3c;
+      --success: #16a34a;
+      --bg: #ecf0f1;
+      --text: #333;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .demo-banner {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .demo-banner strong { color: #38bdf8; }
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .header h1 { margin: 0; font-size: 1.35rem; }
+    .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .role-badge {
+      background: rgba(52, 152, 219, 0.25);
+      border: 1px solid rgba(52, 152, 219, 0.5);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 1.75rem auto;
+      padding: 0 1rem 2.5rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.6rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .login-card {
+      max-width: 460px;
+      margin: 2.5rem auto;
+      text-align: center;
+    }
+    .login-card img {
+      width: 110px;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+    .form-group { text-align: left; margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 0.55rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--secondary); color: #fff; }
+    .btn-dark { background: var(--primary); color: #fff; }
+    .btn-danger { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-light { background: #e2e8f0; color: #1e293b; }
+    .quick-logins {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .nav-tabs button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 0.75rem;
+    }
+    th, td {
+      padding: 0.6rem 0.55rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .table-scroll { overflow-x: auto; }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .flash {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .flash.info { background: #dbeafe; color: #1e40af; }
+    .flash.warn { background: #fee2e2; color: #991b1b; }
+    .flash.ok { background: #dcfce7; color: #166534; }
+    .pill {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-danger { background: #fee2e2; color: #991b1b; }
+    .pdf-box {
+      margin-top: 1rem;
+      border: 2px dashed #94a3b8;
+      background: #fffbeb;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+    }
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .welcome-grid img {
+      width: 100%;
+      max-width: 280px;
+      display: block;
+      margin: auto;
+      border-radius: 8px;
+    }
+    @media (max-width: 720px) {
+      .welcome-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>Demo interactiva (Sandbox sin backend)</strong> — En el sistema real (Flask + PostgreSQL) el acceso requiere usuario y contraseña; aquí se incluyen botones directos para probar ambos roles fácilmente.</span>
+    <span id="role-hint">Elige rol Administrador o Regular para probar el control de acceso.</span>
+  </div>
+
+  <div id="app"></div>
+
+  <script>
+    const state = {
+      user: null, // { name, role: 'admin' | 'regular' }
+      tab: 'welcome',
+      flash: null,
+      pdfReceipt: null,
+      books: [
+        { isbn: '978-607-07-4123-1', title: 'Fundamentos de Bases de Datos', author: 'Silberschatz', editorial: 'McGraw-Hill', year: 2021, copy: 1, available: false },
+        { isbn: '978-0-13-235088-4', title: 'Clean Code', author: 'Robert C. Martin', editorial: 'Prentice Hall', year: 2019, copy: 1, available: true },
+        { isbn: '978-1-4919-5035-7', title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann', editorial: "O'Reilly", year: 2020, copy: 1, available: true },
+        { isbn: '978-84-415-3910-5', title: 'Sistemas Operativos Modernos', author: 'Andrew S. Tanenbaum', editorial: 'Pearson', year: 2022, copy: 2, available: true }
+      ],
+      loans: [
+        {
+          id: 101,
+          borrowerId: '22390145',
+          borrowerName: 'Ana López (Alumno)',
+          borrowerType: 'alumno',
+          isbn: '978-607-07-4123-1',
+          copy: 1,
+          title: 'Fundamentos de Bases de Datos',
+          loanDate: '2026-12-01',
+          dueDate: '2026-12-08',
+          returnDate: null,
+          fine: null
+        },
+        {
+          id: 100,
+          borrowerId: 'P-402',
+          borrowerName: 'Dr. Carlos Ruiz (Profesor)',
+          borrowerType: 'profesor',
+          isbn: '978-0-13-235088-4',
+          copy: 1,
+          title: 'Clean Code',
+          loanDate: '2026-11-20',
+          dueDate: '2026-11-27',
+          returnDate: '2026-11-30',
+          fine: 30
+        }
+      ],
+      nextLoanId: 102
+    };
+
+    function loginAs(role) {
+      state.user = role === 'admin'
+        ? { name: 'Administrador Biblioteca', role: 'admin' }
+        : { name: 'Alumno Invitado', role: 'regular' };
+      state.tab = 'welcome';
+      state.flash = { type: 'info', msg: `Sesión iniciada con rol: ${role.toUpperCase()}.` };
+      state.pdfReceipt = null;
+      render();
+    }
+
+    function logout() {
+      state.user = null;
+      state.flash = null;
+      state.pdfReceipt = null;
+      render();
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      state.flash = null;
+      render();
+    }
+
+    function addBook(e) {
+      e.preventDefault();
+      if (state.user.role !== 'admin') return;
+      const f = e.target;
+      state.books.push({
+        isbn: f.isbn.value.trim(),
+        title: f.title.value.trim(),
+        author: f.author.value.trim(),
+        editorial: f.editorial.value.trim(),
+        year: Number(f.year.value),
+        copy: Number(f.copy.value),
+        available: true
+      });
+      state.flash = { type: 'ok', msg: `Libro "${f.title.value.trim()}" registrado correctamente.` };
+      f.reset();
+      render();
+    }
+
+    function createLoan(e) {
+      e.preventDefault();
+      if (state.user.role !== 'admin') return;
+      const f = e.target;
+      const isbn = f.isbn.value;
+      const book = state.books.find(b => b.isbn === isbn);
+      const borrowerType = f.borrowerType.value;
+      const borrowerId = f.borrowerId.value.trim();
+
+      const activeForBorrower = state.loans.filter(l => l.borrowerId === borrowerId && !l.returnDate).length;
+      if (activeForBorrower >= 3) {
+        state.flash = { type: 'warn', msg: `Límite alcanzado: ${borrowerId} ya tiene 3 préstamos activos.` };
+        render();
+        return;
+      }
+      if (!book || !book.available) {
+        state.flash = { type: 'warn', msg: 'El ejemplar seleccionado no está disponible.' };
+        render();
+        return;
+      }
+
+      book.available = false;
+      const today = '2026-12-14';
+      const due = '2026-12-21';
+      state.loans.unshift({
+        id: state.nextLoanId++,
+        borrowerId,
+        borrowerName: `${f.borrowerName.value.trim()} (${borrowerType === 'profesor' ? 'Profesor' : 'Alumno'})`,
+        borrowerType,
+        isbn: book.isbn,
+        copy: book.copy,
+        title: book.title,
+        loanDate: today,
+        dueDate: due,
+        returnDate: null,
+        fine: null
+      });
+      state.flash = { type: 'ok', msg: `Préstamo registrado para "${book.title}". Fecha límite: ${due}.` };
+      render();
+    }
+
+    function returnLoan(id) {
+      const loan = state.loans.find(l => l.id === id);
+      if (!loan || loan.returnDate) return;
+      const input = document.getElementById(`ret-${id}`);
+      const retDate = input ? input.value : '2026-12-14';
+      const dRet = new Date(retDate + 'T00:00:00');
+      const dDue = new Date(loan.dueDate + 'T00:00:00');
+      const diffDays = Math.max(0, Math.round((dRet - dDue) / 86400000));
+      const rate = loan.borrowerType === 'profesor' ? 10 : 5;
+      const fine = diffDays * rate;
+
+      loan.returnDate = retDate;
+      loan.fine = fine;
+      const book = state.books.find(b => b.isbn === loan.isbn);
+      if (book) book.available = true;
+
+      if (fine > 0) {
+        state.flash = {
+          type: 'warn',
+          msg: `Devolución con ${diffDays} días de retraso. Multa: $${fine.toFixed(2)} MXN. Notificación enviada por Flask-Mail y comprobante PDF generado.`
+        };
+        state.pdfReceipt = {
+          id: loan.id,
+          borrower: loan.borrowerName,
+          book: loan.title,
+          dueDate: loan.dueDate,
+          returnDate: retDate,
+          days: diffDays,
+          rate,
+          fine
+        };
+      } else {
+        state.flash = { type: 'ok', msg: `Libro "${loan.title}" devuelto a tiempo sin multa.` };
+        state.pdfReceipt = null;
+      }
+      render();
+    }
+
+    function render() {
+      const root = document.getElementById('app');
+      if (!state.user) {
+        root.innerHTML = `
+          <div class="header">
+            <h1>Sistema de Gestión de Biblioteca</h1>
+          </div>
+          <div class="wrap">
+            <div class="card login-card">
+              <img src="Biblioteca.png" alt="Biblioteca" onerror="this.style.display='none'">
+              <h2 style="margin-top:0;color:var(--primary)">Iniciar Sesión</h2>
+              <p style="color:var(--muted);font-size:0.9rem">Prueba el control de acceso por roles entrando como <strong>Administrador</strong> (CRUD completo, préstamos y multas) o <strong>Usuario Regular</strong> (solo consulta).</p>
+              <p style="color:#475569;font-size:0.82rem;background:#f1f5f9;padding:0.65rem 0.75rem;border-radius:6px;border:1px solid #cbd5e1;text-align:left">
+                <strong>Nota de la demo:</strong> En el proyecto original con Flask y PostgreSQL, el inicio de sesión valida usuario y contraseña reales en la base de datos. Para esta demostración pública se habilitaron estos botones de acceso rápido para que cualquier visitante pueda probar ambos roles sin credenciales.
+              </p>
+              <div class="quick-logins">
+                <button class="btn btn-primary" onclick="loginAs('admin')">Entrar como Admin</button>
+                <button class="btn btn-dark" onclick="loginAs('regular')">Entrar como Regular</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const isAdmin = state.user.role === 'admin';
+      const flashHtml = state.flash ? `<div class="flash ${state.flash.type}">${state.flash.msg}</div>` : '';
+
+      let bodyHtml = '';
+      if (state.tab === 'welcome') {
+        bodyHtml = `
+          <div class="card welcome-grid">
+            <div>
+              <h2 style="margin-top:0;color:var(--primary)">Bienvenido, ${state.user.name}</h2>
+              <p style="color:var(--muted)">
+                ${isAdmin
+                  ? 'Tienes permisos de <strong>Administrador</strong>: puedes dar de alta libros, registrar préstamos, validar disponibilidad/límites y procesar devoluciones con cálculo automático de multas y comprobante PDF.'
+                  : 'Tienes permisos de <strong>Usuario Regular</strong>: puedes consultar el catálogo de libros y revisar los préstamos, pero el alta y administración están restringidos.'}
+              </p>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem">
+                <button class="btn btn-primary" onclick="setTab('books')">Ver Libros (${state.books.length})</button>
+                <button class="btn btn-dark" onclick="setTab('loans')">Ver Préstamos (${state.loans.length})</button>
+              </div>
+            </div>
+            <div>
+              <img src="Biblioteca.png" alt="Biblioteca" onerror="this.style.display='none'">
+            </div>
+          </div>
+        `;
+      } else if (state.tab === 'books') {
+        const addForm = isAdmin ? `
+          <form class="grid-form" onsubmit="addBook(event)">
+            <input name="isbn" placeholder="ISBN (ej. 978-1-234)" required />
+            <input name="title" placeholder="Título del libro" required />
+            <input name="author" placeholder="Autor" required />
+            <input name="editorial" placeholder="Editorial" required />
+            <input name="year" type="number" value="2025" placeholder="Año" required />
+            <input name="copy" type="number" value="1" min="1" placeholder="Ejemplar" required />
+            <button type="submit" class="btn btn-success">+ Agregar Libro</button>
+          </form>
+        ` : `<p style="color:var(--muted);font-size:0.86rem">Modo solo lectura (usuario regular): el alta de libros solo está habilitada para administradores.</p>`;
+
+        bodyHtml = `
+          <div class="card">
+            <h2 style="margin-top:0;color:var(--primary)">Catálogo de Libros</h2>
+            ${addForm}
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ISBN</th><th>Título</th><th>Autor</th><th>Editorial</th><th>Año</th><th>Ejemplar</th><th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.books.map(b => `
+                    <tr>
+                      <td>${b.isbn}</td>
+                      <td><strong>${b.title}</strong></td>
+                      <td>${b.author}</td>
+                      <td>${b.editorial}</td>
+                      <td>${b.year}</td>
+                      <td>#${b.copy}</td>
+                      <td><span class="pill ${b.available ? 'pill-ok' : 'pill-warn'}">${b.available ? 'Disponible' : 'Prestado'}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (state.tab === 'loans') {
+        const availableBooks = state.books.filter(b => b.available);
+        const loanForm = isAdmin ? `
+          <form class="grid-form" onsubmit="createLoan(event)">
+            <input name="borrowerId" placeholder="ID solicitante (ej. 22390999)" required />
+            <input name="borrowerName" placeholder="Nombre completo" required />
+            <select name="borrowerType">
+              <option value="alumno">Alumno ($5/día multa)</option>
+              <option value="profesor">Profesor ($10/día multa)</option>
+            </select>
+            <select name="isbn" ${availableBooks.length === 0 ? 'disabled' : ''}>
+              ${availableBooks.length
+                ? availableBooks.map(b => `<option value="${b.isbn}">${b.title}</option>`).join('')
+                : '<option>Sin ejemplares disponibles</option>'}
+            </select>
+            <button type="submit" class="btn btn-primary" ${availableBooks.length === 0 ? 'disabled' : ''}>+ Registrar Préstamo</button>
+          </form>
+        ` : '';
+
+        const pdfBox = state.pdfReceipt ? `
+          <div class="pdf-box">
+            <strong>📄 VISTA PREVIA COMPROBANTE PDF (ReportLab)</strong><br/>
+            Folio de Préstamo: #${state.pdfReceipt.id} | Solicitante: ${state.pdfReceipt.borrower}<br/>
+            Libro: ${state.pdfReceipt.book}<br/>
+            Fecha límite: ${state.pdfReceipt.dueDate} | Fecha entrega: ${state.pdfReceipt.returnDate}<br/>
+            Días de retraso: ${state.pdfReceipt.days} × $${state.pdfReceipt.rate}.00 MXN = <strong>TOTAL MULTA: $${state.pdfReceipt.fine.toFixed(2)} MXN</strong><br/>
+            <em>[Aviso automático enviado por correo electrónico vía Flask-Mail]</em>
+          </div>
+        ` : '';
+
+        bodyHtml = `
+          <div class="card">
+            <h2 style="margin-top:0;color:var(--primary)">Préstamos y Devoluciones</h2>
+            <p style="color:var(--muted);font-size:0.86rem">Prueba devolver el préstamo <strong>#101</strong> (fecha límite <code>2026-12-08</code>) con la fecha por defecto <code>2026-12-14</code> para ver el cálculo automático de multa y el comprobante PDF.</p>
+            ${loanForm}
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Solicitante</th><th>Libro</th><th>Préstamo</th><th>Límite</th><th>Entrega</th><th>Multa</th><th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.loans.map(l => `
+                    <tr>
+                      <td>#${l.id}</td>
+                      <td>${l.borrowerName}</td>
+                      <td>${l.title}</td>
+                      <td>${l.loanDate}</td>
+                      <td>${l.dueDate}</td>
+                      <td>${l.returnDate || (isAdmin ? `<input id="ret-${l.id}" type="date" value="2026-12-14" style="padding:0.25rem;font-size:0.8rem">` : 'Pendiente')}</td>
+                      <td>${l.fine !== null ? (l.fine > 0 ? `<span class="pill pill-danger">$${l.fine.toFixed(2)}</span>` : '$0.00') : '—'}</td>
+                      <td>${l.returnDate ? '<span class="pill pill-ok">Devuelto</span>' : (isAdmin ? `<button class="btn btn-success" style="padding:0.35rem 0.65rem;font-size:0.78rem" onclick="returnLoan(${l.id})">Devolver</button>` : '<span class="pill pill-warn">Activo</span>')}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            ${pdfBox}
+          </div>
+        `;
+      }
+
+      root.innerHTML = `
+        <div class="header">
+          <h1>Sistema de Gestión de Biblioteca</h1>
+          <div class="header-actions">
+            <span class="role-badge">${isAdmin ? 'Rol: Administrador' : 'Rol: Regular'}</span>
+            <button class="btn btn-danger" onclick="logout()">Cerrar Sesión</button>
+          </div>
+        </div>
+        <div class="wrap">
+          <div class="nav-tabs">
+            <button class="btn ${state.tab === 'welcome' ? 'active' : 'btn-light'}" onclick="setTab('welcome')">Inicio</button>
+            <button class="btn ${state.tab === 'books' ? 'active' : 'btn-light'}" onclick="setTab('books')">Libros</button>
+            <button class="btn ${state.tab === 'loans' ? 'active' : 'btn-light'}" onclick="setTab('loans')">Préstamos y Multas</button>
+          </div>
+          ${flashHtml}
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego Misael Camacho Nuño — Proyectos</title>
+  <meta name="description" content="Proyectos académicos de Diego Misael Camacho Nuño." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand" data-i18n="nav.brand">Portafolio</a>
+
+      <nav class="topbar-links">
+        <a href="https://github.com/Misaelcamacho89" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/dieg01" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="inicio" class="intro">
+      <h1>Diego Misael Camacho Nuño</h1>
+      <p class="intro-sub" data-i18n="hero.sub">
+        Estudiante de último semestre de Ingeniería en Computación (CUCEI) · Guadalajara, Jalisco
+      </p>
+      <p class="intro-text" data-i18n="hero.description">
+        Aquí puedes ver y probar directamente mis cuatro proyectos académicos sin descargar ni instalar nada.
+      </p>
+    </section>
+
+    <section id="proyectos" class="projects-section">
+      <div class="section-label" data-i18n="projects.title">Proyectos Académicos</div>
+
+      <div class="projects-list">
+        <!-- Proyecto 1 -->
+        <article class="project-item">
+          <div class="project-meta">
+            <span data-i18n="projects.badge">Proyecto escolar</span>
+            <span>·</span>
+            <span>Python · Linux · Bash</span>
+          </div>
+          <h2 data-i18n="p1.title">Gestión de procesos de Linux en Python</h2>
+          <p class="project-desc" data-i18n="p1.desc">
+            Gestor de tareas y procesos por consola con cola de concurrencia configurable, cancelación, control remoto por red TCP y bitácora de eventos.
+          </p>
+          <div class="project-actions">
+            <button type="button" class="btn-solid" data-open-modal="qumplidor-sim" data-i18n="p1.btnSim">Probar simulador</button>
+            <button type="button" class="btn-outline" data-open-modal="qumplidor-shots" data-i18n="p1.btnShots">Capturas (4)</button>
+            <a href="https://github.com/Qiskit421/Q-umplidor" class="text-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 2 -->
+        <article class="project-item">
+          <div class="project-meta">
+            <span data-i18n="projects.badge">Proyecto escolar</span>
+            <span>·</span>
+            <span>Python · PostgreSQL · HTML/CSS</span>
+          </div>
+          <h2 data-i18n="p2.title">Sistema de Gestión de Biblioteca</h2>
+          <p class="project-desc" data-i18n="p2.desc">
+            Sistema web para administrar libros, alumnos, profesores y préstamos por roles, con cálculo automático de multas por retraso, correo y comprobante PDF.
+          </p>
+          <div class="project-actions">
+            <button type="button" class="btn-solid" data-open-modal="biblioteca-demo" data-i18n="projects.btnDemo">Probar demo</button>
+            <a href="demos/biblioteca/index.html" class="btn-outline" target="_blank" rel="noopener noreferrer" data-i18n="projects.btnTab">Abrir aparte ↗</a>
+            <a href="https://github.com/Misaelcamacho89/Sistema-administritativo-de-libros-biblioteca" class="text-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 3 -->
+        <article class="project-item">
+          <div class="project-meta">
+            <span data-i18n="projects.badge">Proyecto escolar</span>
+            <span>·</span>
+            <span>JavaScript · HTML/CSS · localStorage</span>
+          </div>
+          <h2 data-i18n="p3.title">Sistema de ventas de ropa</h2>
+          <p class="project-desc" data-i18n="p3.desc">
+            Aplicación web de punto de venta e inventario con carrito, validación de stock, descuentos automáticos, clientes, proveedores y 12 reportes de ventas.
+          </p>
+          <div class="project-actions">
+            <button type="button" class="btn-solid" data-open-modal="mistrapitos-demo" data-i18n="projects.btnLive">Abrir app</button>
+            <a href="demos/mistrapitos/index.html" class="btn-outline" target="_blank" rel="noopener noreferrer" data-i18n="projects.btnTab">Abrir aparte ↗</a>
+            <a href="https://github.com/Misaelcamacho89/MisTrapitos-Sistema-de-venta-de-ropa-" class="text-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 4 -->
+        <article class="project-item">
+          <div class="project-meta">
+            <span data-i18n="projects.badge">Proyecto escolar</span>
+            <span>·</span>
+            <span>C++ · raylib · <span data-i18n="p4.meta">Máquina de Mealy</span></span>
+          </div>
+          <h2>Pibble: The Incredible Dog</h2>
+          <p class="project-desc" data-i18n="p4.desc">
+            Mascota virtual interactiva estilo Pokémon basada en un autómata finito con salida (Máquina de Mealy) de 10 estados y 10 entradas con sprites pixel art.
+          </p>
+          <div class="project-actions">
+            <button type="button" class="btn-solid" data-open-modal="pibble-demo" data-i18n="p4.btnPlay">Probar juego</button>
+            <a href="demos/pibble/index.html" class="btn-outline" target="_blank" rel="noopener noreferrer" data-i18n="projects.btnTab">Abrir aparte ↗</a>
+            <a href="https://github.com/Misaelcamacho89/Pibble-The-Incredible-Dog" class="text-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>Guadalajara, Jalisco</span>
+    <a href="mailto:mcamachonuno@gmail.com">mcamachonuno@gmail.com</a>
+  </footer>
+
+  <!-- Interactive Modal -->
+  <div id="demo-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Demo</h3>
+          <p id="modal-subtitle" class="modal-sub"></p>
+        </div>
+        <div class="modal-head-actions">
+          <a id="modal-external-link" href="#" class="btn-outline" target="_blank" rel="noopener noreferrer" hidden data-i18n="projects.btnTab">
+            Abrir aparte ↗
+          </a>
+          <button id="modal-close" type="button" class="modal-close-btn" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
