@@ -1,9 +1,9 @@
 const translations = {
   es: {
-    "page.title": "Portafolio — Proyectos",
-    "nav.brand": "Portafolio",
+    "page.title": "Portafolio — Misael Camacho",
+    "nav.brand": "Portafolio · Misael Camacho",
     "hero.title": "Portafolio de Proyectos",
-    "hero.sub": "Diego Camacho · Estudiante de último semestre de Ingeniería en Computación (CUCEI) · Guadalajara, Jalisco",
+    "hero.sub": "Estudiante de último semestre de Ingeniería en Computación (CUCEI) · Guadalajara, Jalisco",
     "hero.description": "Aquí puedes ver y probar directamente mis cuatro proyectos académicos sin descargar ni instalar nada.",
     "projects.title": "Proyectos Académicos",
     "projects.badge": "Proyecto escolar",
@@ -23,10 +23,10 @@ const translations = {
     "p4.desc": "Mascota virtual interactiva estilo Pokémon basada en un autómata finito con salida (Máquina de Mealy) de 10 estados y 10 entradas con sprites pixel art."
   },
   en: {
-    "page.title": "Portfolio — Projects",
-    "nav.brand": "Portfolio",
+    "page.title": "Portfolio — Misael Camacho",
+    "nav.brand": "Portfolio · Misael Camacho",
     "hero.title": "Project Portfolio",
-    "hero.sub": "Diego Camacho · Final-Semester Computer Engineering Student (CUCEI) · Guadalajara, Jalisco",
+    "hero.sub": "Final-Semester Computer Engineering Student (CUCEI) · Guadalajara, Jalisco",
     "hero.description": "Here you can explore and test my four academic projects directly in your browser without downloading or installing anything.",
     "projects.title": "Academic Projects",
     "projects.badge": "Academic project",
