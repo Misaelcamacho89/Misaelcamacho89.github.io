@@ -1,7 +1,7 @@
 const translations = {
   es: {
     "page.title": "Portafolio — Misael Camacho",
-    "nav.brand": "Portafolio · Misael Camacho",
+    "nav.brand": "Portafolio",
     "hero.title": "Portafolio de Proyectos",
     "hero.sub": "Estudiante de último semestre de Ingeniería en Computación (CUCEI) · Guadalajara, Jalisco",
     "hero.description": "Aquí puedes ver y probar directamente mis cuatro proyectos académicos sin descargar ni instalar nada.",
@@ -24,7 +24,7 @@ const translations = {
   },
   en: {
     "page.title": "Portfolio — Misael Camacho",
-    "nav.brand": "Portfolio · Misael Camacho",
+    "nav.brand": "Portfolio",
     "hero.title": "Project Portfolio",
     "hero.sub": "Final-Semester Computer Engineering Student (CUCEI) · Guadalajara, Jalisco",
     "hero.description": "Here you can explore and test my four academic projects directly in your browser without downloading or installing anything.",
